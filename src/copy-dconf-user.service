@@ -1,6 +1,7 @@
-# Source copy: ~/claude/yoda-retire/deep/copy-dconf-user.service
-# (installed as ~/.config/systemd/user/copy-dconf-user.service)
-# graphical-session.target too: Tessel starts it directly (systemd-run anchor), skipping -pre.
+# Installed by install.sh as ~/.config/systemd/user/copy-dconf-user.service;
+# install.sh rewrites ExecStart to the directory it put the script in.
+# Hooked to graphical-session.target as well as -pre: some desktops (e.g.
+# Nobara's Tessel) start graphical-session.target directly and never reach -pre.
 [Unit]
 Description=Point ~/.config/dconf at the per-desktop dconf db
 DefaultDependencies=no

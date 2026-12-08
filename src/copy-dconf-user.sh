@@ -1,7 +1,8 @@
 #!/bin/bash
 # Point ~/.config/dconf at ~/.config/dconf.$XDG_SESSION_DESKTOP at login.
-# Source copy: ~/claude/yoda-retire/deep/copy-dconf-user.sh (installed as ~/bin/copy-dconf-user.sh).
-# Run by copy-dconf-user.service, Before=graphical-session-pre.target.
+# Run at login by copy-dconf-user.service (installed by install.sh as
+# ~/.local/bin/copy-dconf-user.sh by default), before the desktop's own
+# services start, so the desktop only ever sees its own db.
 set -euo pipefail
 
 desk="${XDG_SESSION_DESKTOP:-}"
