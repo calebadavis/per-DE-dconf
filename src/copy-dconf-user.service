@@ -1,0 +1,16 @@
+# Source copy: ~/claude/yoda-retire/deep/copy-dconf-user.service
+# (installed as ~/.config/systemd/user/copy-dconf-user.service)
+# graphical-session.target too: Tessel starts it directly (systemd-run anchor), skipping -pre.
+[Unit]
+Description=Point ~/.config/dconf at the per-desktop dconf db
+DefaultDependencies=no
+Before=graphical-session-pre.target graphical-session.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+StandardOutput=journal
+ExecStart=%h/bin/copy-dconf-user.sh
+
+[Install]
+WantedBy=graphical-session-pre.target graphical-session.target
