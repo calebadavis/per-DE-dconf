@@ -27,7 +27,7 @@ if systemctl --user -q is-active dconf.service; then
   systemctl --user stop dconf.service
 fi
 
-mkdir -p "$target"
+mkdir -p -m 700 "$target"   # private, like the dir dconf creates itself
 
 # Atomic swap: new symlink under a temp name, then rename over the old one.
 tmp="$(mktemp -u "$HOME/.config/.dconf.XXXXXX")"
