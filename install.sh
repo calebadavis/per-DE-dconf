@@ -57,7 +57,7 @@ do_install() {
     if [ -z "$desk" ]; then
       echo "ERROR: $link must be moved to $link.<desktop>, but XDG_SESSION_DESKTOP" \
            "is unset. Run this from your desktop session, or pass --desktop NAME" \
-           "(the value XDG_SESSION_DESKTOP has there, e.g. gnome, KDE)." >&2
+           "(the value XDG_SESSION_DESKTOP has there, e.g. gnome, plasma)." >&2
       exit 1
     fi
     if [ -e "$link.$desk" ]; then

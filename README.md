@@ -16,7 +16,7 @@ you go back to the first.
 
 `~/.config/dconf` becomes a symlink to `~/.config/dconf.<desktop>`, where
 `<desktop>` is `$XDG_SESSION_DESKTOP` for the session you log into (e.g.
-`gnome`, `KDE`). A systemd user service, `copy-dconf-user.service`, runs
+`gnome`, `plasma`). A systemd user service, `copy-dconf-user.service`, runs
 `copy-dconf-user.sh` at every login, before `graphical-session-pre.target`
 and `graphical-session.target`. The script:
 
@@ -63,7 +63,7 @@ left alone.
 
 To start another desktop from a copy of your settings instead of its
 defaults, copy the directory before that desktop's first login, e.g.
-`cp -a ~/.config/dconf.gnome ~/.config/dconf.KDE`.
+`cp -a ~/.config/dconf.gnome ~/.config/dconf.plasma`.
 
 ## Uninstall
 
