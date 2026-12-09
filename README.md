@@ -18,7 +18,7 @@ you go back to the first.
 `<desktop>` is `$XDG_SESSION_DESKTOP` for the session you log into (e.g.
 `gnome`, `plasma`). A systemd user service, `copy-dconf-user.service`, runs
 `copy-dconf-user.sh` at every login, before `graphical-session-pre.target`
-and `graphical-session.target`. The script:
+(see systemd.special(7)). The script:
 
 1. stops a `dconf.service` left running from an earlier session (it caches
    the old db and would write it into the new one; D-Bus restarts it on
@@ -33,7 +33,7 @@ symlink; `install.sh` handles that conversion once.
 ## Requirements
 
 - systemd user session (`systemctl --user`) and a desktop that starts
-  `graphical-session-pre.target` or `graphical-session.target`
+  `graphical-session-pre.target`, as systemd.special(7) describes
 - `XDG_SESSION_DESKTOP` set by the display manager (GDM, SDDM and others do)
 - bash, GNU coreutils
 
